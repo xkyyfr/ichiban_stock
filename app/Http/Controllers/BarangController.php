@@ -8,6 +8,19 @@ use Illuminate\Validation\Rule;
 
 class BarangController extends Controller
 {
+    public function dashboard()
+    {
+        $totalJenis = Barang::count();
+        $totalStok = Barang::sum('stok');
+        $totalNilai = Barang::selectRaw('COALESCE(SUM(harga_jual * stok), 0) as total')->value('total');
+        $stokMenipis = Barang::where('stok', '<=', 10)->orderBy('stok')->get();
+        $perKategori = Barang::selectRaw('kategori, COUNT(*) as jenis, SUM(stok) as stok')
+            ->groupBy('kategori')
+            ->get();
+
+        return view('dashboard', compact('totalJenis', 'totalStok', 'totalNilai', 'stokMenipis', 'perKategori'));
+    }
+
     public function index()
     {
         $barang = Barang::all();
@@ -39,7 +52,7 @@ class BarangController extends Controller
         Barang::findOrFail($id)->delete();
         return redirect()->route('barang.index')->with('success', 'Barang berhasil dihapus.');
     }
-    
+
     private function validasi(Request $request, $id = null): array
     {
         return $request->validate([
