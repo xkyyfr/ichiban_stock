@@ -20,6 +20,13 @@ class BarangController extends Controller
         return redirect()->route('barang.index')->with('success', 'Barang berhasil ditambahkan.');
     }
 
+    public function edit($id)
+    {
+        $barang = Barang::all();
+        $barangDetail = Barang::findOrFail($id);
+        return view('barang.index', compact('barang', 'barangDetail'));
+    }
+
     private function validasi(Request $request, $id = null): array
     {
         return $request->validate([
