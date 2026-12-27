@@ -27,6 +27,13 @@ class BarangController extends Controller
         return view('barang.index', compact('barang', 'barangDetail'));
     }
 
+    public function update(Request $request, $id)
+    {
+        $barangDetail = Barang::findOrFail($id);
+        $barangDetail->update($this->validasi($request, $barangDetail->id));
+        return redirect()->route('barang.index')->with('success', 'Barang berhasil diubah.');
+    }
+
     private function validasi(Request $request, $id = null): array
     {
         return $request->validate([
