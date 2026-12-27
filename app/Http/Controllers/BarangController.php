@@ -34,6 +34,12 @@ class BarangController extends Controller
         return redirect()->route('barang.index')->with('success', 'Barang berhasil diubah.');
     }
 
+    public function delete($id)
+    {
+        Barang::findOrFail($id)->delete();
+        return redirect()->route('barang.index')->with('success', 'Barang berhasil dihapus.');
+    }
+    
     private function validasi(Request $request, $id = null): array
     {
         return $request->validate([
