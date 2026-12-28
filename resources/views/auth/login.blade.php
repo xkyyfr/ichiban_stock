@@ -40,7 +40,7 @@
                 </p>
             </div>
 
-            <form method="POST" action="{{ route('login.proses') }}">
+            <form method="POST" action="{{ route('login.post') }}">
                 @csrf
 
                 <div class="mb-3">

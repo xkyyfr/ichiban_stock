@@ -1,3 +1,4 @@
+
 @extends('layout')
 @section('judul', 'Dashboard — Ichiban Stock')
 
@@ -23,7 +24,7 @@
             </div>
             <div>
                 <div class="small" style="color: var(--jp-muted);">Total Barang</div>
-                <div class="fs-4 fw-bold">{{ $totalBarang }}</div>
+                <div class="fs-4 fw-bold">{{ number_format($totalJenis ?? 0, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
@@ -35,7 +36,7 @@
             </div>
             <div>
                 <div class="small" style="color: var(--jp-muted);">Total Stok</div>
-                <div class="fs-4 fw-bold">{{ number_format($totalStok, 0, ',', '.') }}</div>
+                <div class="fs-4 fw-bold">{{ number_format($totalStok ?? 0, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
@@ -47,7 +48,7 @@
             </div>
             <div>
                 <div class="small" style="color: var(--jp-muted);">Nilai Stok</div>
-                <div class="fs-5 fw-bold">Rp{{ number_format($nilaiStok, 0, ',', '.') }}</div>
+                <div class="fs-5 fw-bold">Rp{{ number_format($totalNilai ?? 0, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
@@ -59,7 +60,7 @@
             </div>
             <div>
                 <div class="small" style="color: var(--jp-muted);">Stok Menipis</div>
-                <div class="fs-4 fw-bold">{{ $stokMenipis->count() }}</div>
+                <div class="fs-4 fw-bold">{{ ($stokMenipis ?? collect())->count() }}</div>
             </div>
         </div>
     </div>
@@ -73,12 +74,12 @@
                 <h5 class="fw-bold mb-0">
                     <i class="bi bi-bell-fill me-2" style="color: var(--jp-gold);"></i>Stok Menipis
                 </h5>
-                <span class="badge rounded-pill px-3 py-2 badge-tipis">Di bawah 10</span>
+                <span class="badge rounded-pill px-3 py-2 badge-tipis">Stok &le; 10</span>
             </div>
 
-            @if ($stokMenipis->isEmpty())
+            @if (($stokMenipis ?? collect())->isEmpty())
                 <div class="p-3 rounded-3 small" style="background: var(--jp-cream); color: var(--jp-muted);">
-                    Semua barang memiliki stok aman (&ge; 10).
+                    Semua barang memiliki stok aman (&gt; 10).
                 </div>
             @else
                 <div class="d-flex flex-column gap-2">
@@ -105,18 +106,21 @@
                 <i class="bi bi-tags-fill me-2" style="color: var(--jp-sakura);"></i>Per Kategori
             </h5>
 
-            @if ($perKategori->isEmpty())
+            @if (($perKategori ?? collect())->isEmpty())
                 <div class="p-3 rounded-3 small" style="background: var(--jp-cream); color: var(--jp-muted);">
                     Belum ada data barang.
                 </div>
             @else
                 <div class="d-flex flex-column gap-2">
-                    @foreach ($perKategori as $nama => $jumlah)
+                    @foreach ($perKategori as $kat)
                         <div class="d-flex justify-content-between align-items-center p-3 rounded-3"
                              style="background: #fff8f5; border: 1px solid #f2e2dd;">
-                            <span class="fw-medium">{{ $nama }}</span>
+                            <div>
+                                <div class="fw-medium">{{ $kat->kategori }}</div>
+                                <div class="small" style="color: var(--jp-muted);">Total stok: {{ $kat->stok }} pcs</div>
+                            </div>
                             <span class="badge rounded-pill px-3 py-2 badge-kategori">
-                                {{ $jumlah }} item
+                                {{ $kat->jenis }} jenis
                             </span>
                         </div>
                     @endforeach
